@@ -1,2 +1,2 @@
-const greeting = "Welcome to Task Tracker";
+const greeting = "Hello from Task Tracker v1";
 console.log(greeting);
