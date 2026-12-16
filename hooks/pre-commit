@@ -1,0 +1,10 @@
+#!/bin/sh
+# Перевіряє ESLint-ом JS-файли, що потрапили в індекс, і блокує коміт при помилках.
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.js$' | grep -v '^libs/')
+[ -z "$files" ] && exit 0
+echo "pre-commit: ESLint check for: $files"
+if ! npx --no-install eslint $files; then
+  echo "pre-commit: ESLint found errors, commit aborted"
+  exit 1
+fi
+echo "pre-commit: OK"
